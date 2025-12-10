@@ -1,0 +1,798 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- Page-specific CSS -->
+<style>
+    /* Page Title Section */
+    .page-title-section {
+        background: linear-gradient(rgba(0, 47, 155, 0.9), rgba(0, 47, 155, 0.8));
+        padding: var(--spacing-xl) 0 var(--spacing-xxl);
+        color: var(--light-color);
+        text-align: center;
+        margin-top: clamp(4rem, 10vw, 6rem);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .page-title-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+        opacity: 0.3;
+    }
+
+    .page-title {
+        font-size: clamp(2rem, 6vw, 3rem);
+        margin-bottom: var(--spacing-sm);
+        color: var(--light-color);
+        position: relative;
+        z-index: 1;
+    }
+
+    .page-subtitle {
+        font-size: clamp(1rem, 2.5vw, 1.5rem);
+        opacity: 0.9;
+        max-width: min(90vw, 50rem);
+        margin: 0 auto;
+        position: relative;
+        z-index: 1;
+    }
+
+    /* Track Path Section */
+    .track-path-section {
+        padding: var(--spacing-xl) 0;
+        background-color: var(--light-color);
+    }
+
+    .track-path-content {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--spacing-lg);
+        max-width: min(90vw, 60rem);
+        margin: 0 auto;
+    }
+
+    .path-item {
+        background: var(--gray-color);
+        padding: var(--spacing-lg);
+        border-radius: var(--radius-xl);
+        box-shadow: var(--shadow-md);
+        border-right: 0.375rem solid var(--primary-color);
+        transition: var(--transition-normal);
+    }
+
+    .path-item:hover {
+        transform: translateY(-0.3125rem);
+        box-shadow: var(--shadow-lg);
+        border-right-color: var(--secondary-color);
+    }
+
+    .path-title {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-sm);
+        margin-bottom: var(--spacing-md);
+        color: var(--primary-color);
+    }
+
+    .path-icon {
+        width: clamp(2.5rem, 6vw, 3.5rem);
+        height: clamp(2.5rem, 6vw, 3.5rem);
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        border-radius: var(--radius-full);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--light-color);
+        font-size: clamp(1rem, 2vw, 1.25rem);
+    }
+
+    .path-text {
+        color: var(--text-color);
+        line-height: 1.8;
+        font-size: clamp(0.875rem, 1.75vw, 1.1rem);
+    }
+
+    .path-text strong {
+        color: var(--primary-color);
+    }
+
+    /* Competition Goal Section */
+    .goal-section {
+        padding: var(--spacing-xl) 0;
+        background-color: var(--gray-color);
+    }
+
+    .goal-content {
+        max-width: min(90vw, 60rem);
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    .goal-card {
+        background: var(--light-color);
+        padding: var(--spacing-xl);
+        border-radius: var(--radius-xl);
+        box-shadow: var(--shadow-lg);
+        border-top: 0.375rem solid var(--secondary-color);
+        transition: var(--transition-normal);
+    }
+
+    .goal-card:hover {
+        transform: scale(1.02);
+        box-shadow: var(--shadow-xl);
+    }
+
+    .goal-text {
+        font-size: clamp(1rem, 2vw, 1.25rem);
+        line-height: 1.8;
+        color: var(--text-color);
+    }
+
+    .goal-highlight {
+        color: var(--primary-color);
+        font-weight: 700;
+        background: linear-gradient(90deg, var(--secondary-color), transparent);
+        padding: 0 var(--spacing-xs);
+        border-radius: var(--radius-sm);
+    }
+
+    /* Submit Button Section */
+    .submit-section {
+        padding: var(--spacing-xl) 0;
+        background-color: var(--light-color);
+        text-align: center;
+    }
+
+    .submit-button {
+        background: linear-gradient(135deg, var(--secondary-color), #e6a300);
+        color: var(--dark-color);
+        font-size: clamp(1rem, 2vw, 1.25rem);
+        padding: clamp(0.75rem, 1.5vw, 1rem) clamp(2rem, 4vw, 3rem);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-lg);
+        transition: var(--transition-normal);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: var(--spacing-sm);
+        font-weight: 700;
+        min-width: clamp(12rem, 25vw, 20rem);
+        justify-content: center;
+        height: clamp(3rem, 6vw, 4rem);
+    }
+
+    .submit-button:hover {
+        transform: translateY(-0.3125rem) scale(1.05);
+        box-shadow: var(--shadow-xl);
+        background: linear-gradient(135deg, #e6a300, var(--secondary-color));
+    }
+
+    .submit-button i {
+        font-size: clamp(1rem, 2vw, 1.25rem);
+        transition: var(--transition-normal);
+    }
+
+    .submit-button:hover i {
+        transform: translateX(0.3125rem);
+    }
+
+    /* Robot Specifications Section */
+    .specs-section {
+        padding: var(--spacing-xl) 0;
+        background-color: var(--gray-color);
+    }
+
+    .specs-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+        gap: var(--spacing-lg);
+        margin-top: var(--spacing-lg);
+    }
+
+    .specs-card {
+        background: var(--light-color);
+        padding: var(--spacing-lg);
+        border-radius: var(--radius-xl);
+        box-shadow: var(--shadow-md);
+        transition: var(--transition-normal);
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        border-bottom: 0.25rem solid var(--primary-color);
+    }
+
+    .specs-card:hover {
+        transform: translateY(-0.3125rem);
+        box-shadow: var(--shadow-lg);
+        border-bottom-color: var(--secondary-color);
+    }
+
+    .specs-icon {
+        width: clamp(3rem, 8vw, 4rem);
+        height: clamp(3rem, 8vw, 4rem);
+        background: var(--primary-color);
+        border-radius: var(--radius-full);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: var(--spacing-md);
+        color: var(--light-color);
+        font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+    }
+
+    .specs-title {
+        color: var(--primary-color);
+        margin-bottom: var(--spacing-sm);
+        font-size: clamp(1rem, 2vw, 1.25rem);
+    }
+
+    .specs-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        flex-grow: 1;
+    }
+
+    .specs-list li {
+        padding: var(--spacing-xs) 0;
+        color: var(--text-color);
+        position: relative;
+        padding-right: var(--spacing-md);
+        font-size: clamp(0.875rem, 1.5vw, 1rem);
+    }
+
+    .specs-list li:before {
+        content: '✓';
+        position: absolute;
+        right: 0;
+        color: var(--secondary-color);
+        font-weight: bold;
+    }
+
+    /* Team Conditions Section */
+    .team-section {
+        padding: var(--spacing-xl) 0;
+        background-color: var(--light-color);
+    }
+
+    .team-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(25rem, 100%), 1fr));
+        gap: var(--spacing-lg);
+        margin-top: var(--spacing-lg);
+    }
+
+    .team-card {
+        background: var(--gray-color);
+        padding: var(--spacing-lg);
+        border-radius: var(--radius-xl);
+        box-shadow: var(--shadow-md);
+        transition: var(--transition-normal);
+    }
+
+    .team-card:hover {
+        transform: translateY(-0.3125rem);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .team-title {
+        color: var(--primary-color);
+        margin-bottom: var(--spacing-md);
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-sm);
+        font-size: clamp(1.125rem, 2.5vw, 1.5rem);
+    }
+
+    .team-title i {
+        color: var(--secondary-color);
+    }
+
+    .team-conditions {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .team-conditions li {
+        padding: var(--spacing-sm) 0;
+        border-bottom: 0.0625rem solid rgba(0, 0, 0, 0.1);
+        color: var(--text-color);
+        position: relative;
+        padding-right: var(--spacing-lg);
+        font-size: clamp(0.875rem, 1.5vw, 1rem);
+    }
+
+    .team-conditions li:last-child {
+        border-bottom: none;
+    }
+
+    .team-conditions li:before {
+        content: '•';
+        position: absolute;
+        right: 0;
+        color: var(--primary-color);
+        font-size: clamp(1rem, 2vw, 1.25rem);
+        font-weight: bold;
+    }
+
+    .team-conditions li.negative:before {
+        content: '✗';
+        color: #ff4444;
+    }
+
+    .team-conditions li.positive:before {
+        content: '✓';
+        color: var(--secondary-color);
+    }
+
+    /* Stages Section */
+    .stages-section {
+        padding: var(--spacing-xl) 0;
+        background-color: var(--gray-color);
+    }
+
+    .stages-timeline {
+        position: relative;
+        max-width: min(90vw, 70rem);
+        margin: var(--spacing-xl) auto 0;
+    }
+
+    .stages-timeline:before {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        right: 50%;
+        transform: translateX(50%);
+        width: clamp(0.25rem, 0.5vw, 0.5rem);
+        background: linear-gradient(to bottom, var(--primary-color), var(--secondary-color));
+        border-radius: var(--radius-full);
+        z-index: 1;
+    }
+
+    @media (max-width: 768px) {
+        .stages-timeline:before {
+            right: 1.5rem;
+            transform: none;
+        }
+    }
+
+    .stage-item {
+        position: relative;
+        margin-bottom: var(--spacing-xl);
+        width: 50%;
+        padding-right: var(--spacing-xl);
+        z-index: 2;
+    }
+
+    .stage-item:nth-child(even) {
+        margin-right: auto;
+        padding-right: 0;
+        padding-left: var(--spacing-xl);
+    }
+
+    .stage-item:last-child {
+        margin-bottom: 0;
+    }
+
+    @media (max-width: 768px) {
+        .stage-item {
+            width: 100%;
+            padding-right: 0;
+            padding-left: var(--spacing-xl);
+        }
+        
+        .stage-item:nth-child(even) {
+            padding-left: var(--spacing-xl);
+        }
+    }
+
+    .stage-marker {
+        position: absolute;
+        top: 0;
+        right: -0.75rem;
+        width: clamp(1.5rem, 3vw, 2rem);
+        height: clamp(1.5rem, 3vw, 2rem);
+        background: var(--primary-color);
+        border-radius: var(--radius-full);
+        border: 0.25rem solid var(--light-color);
+        z-index: 3;
+    }
+
+    .stage-item:nth-child(even) .stage-marker {
+        right: auto;
+        left: -0.75rem;
+        background: var(--secondary-color);
+    }
+
+    @media (max-width: 768px) {
+        .stage-marker {
+            right: auto;
+            left: -0.75rem;
+        }
+    }
+
+    .stage-card {
+        background: var(--light-color);
+        padding: var(--spacing-lg);
+        border-radius: var(--radius-xl);
+        box-shadow: var(--shadow-md);
+        transition: var(--transition-normal);
+    }
+
+    .stage-card:hover {
+        transform: translateY(-0.3125rem);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .stage-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: var(--spacing-md);
+        flex-wrap: wrap;
+        gap: var(--spacing-sm);
+    }
+
+    .stage-title {
+        color: var(--primary-color);
+        font-size: clamp(1.125rem, 2.5vw, 1.5rem);
+    }
+
+    .stage-date {
+        background: var(--primary-color);
+        color: var(--light-color);
+        padding: clamp(0.25rem, 0.5vw, 0.5rem) clamp(0.5rem, 1vw, 1rem);
+        border-radius: var(--radius-sm);
+        font-size: clamp(0.75rem, 1.5vw, 0.875rem);
+        font-weight: 600;
+    }
+
+    .stage-content {
+        color: var(--text-color);
+        line-height: 1.7;
+        font-size: clamp(0.875rem, 1.5vw, 1rem);
+    }
+
+    .stage-content strong {
+        color: var(--primary-color);
+    }
+
+    .stage-requirements {
+        background: var(--gray-color);
+        padding: var(--spacing-md);
+        border-radius: var(--radius-md);
+        margin-top: var(--spacing-md);
+        border-right: 0.1875rem solid var(--secondary-color);
+    }
+
+    .stage-requirements h5 {
+        color: var(--primary-color);
+        margin-bottom: var(--spacing-xs);
+        font-size: clamp(0.875rem, 1.5vw, 1rem);
+    }
+
+    .stage-requirements ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .stage-requirements li {
+        padding: var(--spacing-xs) 0;
+        color: var(--text-color);
+        position: relative;
+        padding-right: var(--spacing-md);
+        font-size: clamp(0.75rem, 1.25vw, 0.875rem);
+    }
+
+    .stage-requirements li:before {
+        content: '→';
+        position: absolute;
+        right: 0;
+        color: var(--secondary-color);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .page-title-section {
+            padding: var(--spacing-lg) 0 var(--spacing-xl);
+        }
+        
+        .specs-content,
+        .team-content {
+            grid-template-columns: 1fr;
+        }
+        
+        .stage-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .path-item,
+        .goal-card,
+        .specs-card,
+        .team-card,
+        .stage-card {
+            padding: var(--spacing-md);
+        }
+        
+        .submit-button {
+            min-width: 100%;
+        }
+    }
+</style>
+
+<!-- Page Title Section -->
+<section class="page-title-section">
+    <div class="container">
+        <h1 class="page-title">مسار الروبوت الكامل</h1>
+        <p class="page-subtitle">تفاصيل مسار الروبوت الكامل: متطلبات، مراحل، وشروط المشاركة في المسابقة</p>
+    </div>
+</section>
+
+<!-- Track Path Section -->
+<section class="track-path-section" id="trackPath">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">مسار المسابقة</h2>
+            <div class="section-line"></div>
+            <p class="section-subtitle">تعرف على تفاصيل المسار والمتطلبات الأساسية للمشاركة</p>
+        </div>
+        
+        <div class="track-path-content">
+            <div class="path-item">
+                <div class="path-title">
+                    <div class="path-icon">
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <h3>اسم المسار</h3>
+                </div>
+                <p class="path-text">
+                    <strong>مسار الروبوت الكامل</strong> - مسار شامل يهدف إلى تطوير مهارات الطلاب في مجال الروبوتات والأنظمة الميكانيكية والبرمجية المتكاملة.
+                </p>
+            </div>
+            
+            <div class="path-item">
+                <div class="path-title">
+                    <div class="path-icon">
+                        <i class="fas fa-map-signs"></i>
+                    </div>
+                    <h3>مسار الروبوت الكامل</h3>
+                </div>
+                <p class="path-text">
+                    مسار متكامل يغطي جميع جوانب تطوير الروبوتات بدءاً من التصميم الميكانيكي، مروراً بالبرمجة والتحكم، ووصولاً إلى التنفيذ والتشغيل. يشمل هذا المسار تطوير مهارات الهندسة الميكانيكية، الكهربائية، والبرمجية.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Competition Goal Section -->
+<section class="goal-section" id="competitionGoal">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">هدف المسابقة</h2>
+            <div class="section-line"></div>
+            <p class="section-subtitle">الغاية الرئيسية من المشاركة في مسار الروبوت الكامل</p>
+        </div>
+        
+        <div class="goal-content">
+            <div class="goal-card">
+                <p class="goal-text">
+                    <span class="goal-highlight">بناء حل روبوتي مستوحى من أي فئة من فئات المسابقة.</span> يهدف هذا المسار إلى تشجيع الابتكار والإبداع في مجال الروبوتات من خلال تصميم وتنفيذ حلول روبوتية مبتكرة تلبي احتياجات واقعية أو تتحدى المشكلات التقنية.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Submit Button Section -->
+<section class="submit-section" id="submitSection">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">تقديم المشروع</h2>
+            <div class="section-line"></div>
+            <p class="section-subtitle">قدم مشروعك الآن وشارك في المسابقة</p>
+        </div>
+        
+        <a href="{% url 'submit_project' %}" class="submit-button">
+            <i class="fas fa-paper-plane"></i>
+            تقديم المشروع الآن
+        </a>
+    </div>
+</section>
+
+<!-- Robot Specifications Section -->
+<section class="specs-section" id="robotSpecs">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">خصائص الروبوت</h2>
+            <div class="section-line"></div>
+            <p class="section-subtitle">المتطلبات الفنية والخصائص الأساسية للروبوت المشارك</p>
+        </div>
+        
+        <div class="specs-content">
+            <div class="specs-card">
+                <div class="specs-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h3 class="specs-title">التكوين المادي</h3>
+                <ul class="specs-list">
+                    <li>أن يكون جهازاً روبوتياً واحداً أو عدّة أجهزة</li>
+                    <li>يمكن أن يتكون من وحدات متعددة تعمل بتكامل</li>
+                    <li>يجب أن يكون قابلاً للحركة أو التأثير في البيئة</li>
+                    <li>يمكن أن يكون بأي حجم مناسب لنوع التحدي</li>
+                </ul>
+            </div>
+            
+            <div class="specs-card">
+                <div class="specs-icon">
+                    <i class="fas fa-cogs"></i>
+                </div>
+                <h3 class="specs-title">المكونات الأساسية</h3>
+                <ul class="specs-list">
+                    <li>يحتوي على آليات حركية وميكانيكية</li>
+                    <li>مجهز بحساسات للاستشعار والاستجابة</li>
+                    <li>يعمل بمحركات للحركة والتشغيل</li>
+                    <li>يمكن إضافة أنظمة إضافية حسب الحاجة</li>
+                </ul>
+            </div>
+            
+            <div class="specs-card">
+                <div class="specs-icon">
+                    <i class="fas fa-microchip"></i>
+                </div>
+                <h3 class="specs-title">نظام التحكم</h3>
+                <ul class="specs-list">
+                    <li>يعمل بتحكمٍ واحد أو أكثر</li>
+                    <li>يمكن أن يعمل بآلية ذاتية (Autonomous)</li>
+                    <li>يمكن التحكم به عن بعد أو مبرمج مسبقاً</li>
+                    <li>يجب أن يكون نظام التحكم مستقراً وآمناً</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Team Conditions Section -->
+<section class="team-section" id="teamConditions">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">شروط الفريق</h2>
+            <div class="section-line"></div>
+            <p class="section-subtitle">المتطلبات والشروط اللازمة لتشكيل الفريق المشارك</p>
+        </div>
+        
+        <div class="team-content">
+            <div class="team-card">
+                <h3 class="team-title">
+                    <i class="fas fa-users"></i>
+                    تكوين الفريق
+                </h3>
+                <ul class="team-conditions">
+                    <li class="positive">يتكوّن الفريق من 2–4 طلاب</li>
+                    <li class="negative">لا يجوز أن يتكوّن الفريق من طالب واحد + مشرف</li>
+                    <li class="positive">يجب أن يكون هناك قائد فريق (إجباري)</li>
+                    <li class="negative">لا يجوز للطالب الانضمام إلا لفريق واحد</li>
+                </ul>
+            </div>
+            
+            <div class="team-card">
+                <h3 class="team-title">
+                    <i class="fas fa-user-tie"></i>
+                    المشرف والإشراف
+                </h3>
+                <ul class="team-conditions">
+                    <li class="positive">يجب أن يرافق الفريق مشرف (إجباري)</li>
+                    <li class="positive">يمكن للمشرف الإشراف على عدة فرق</li>
+                    <li>يمكن أن يكون المشرف من أعضاء هيئة التدريس أو متخصص</li>
+                    <li>يجب أن يكون المشرف مسجلاً في النظام بشكل رسمي</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stages Section -->
+<section class="stages-section" id="competitionStages">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">مراحل المسابقة</h2>
+            <div class="section-line"></div>
+            <p class="section-subtitle">الجدول الزمني ومتطلبات كل مرحلة من مراحل المسابقة</p>
+        </div>
+        
+        <div class="stages-timeline">
+            <!-- المرحلة الأولى -->
+            <div class="stage-item">
+                <div class="stage-marker"></div>
+                <div class="stage-card">
+                    <div class="stage-header">
+                        <h3 class="stage-title">المرحلة الأولى</h3>
+                        <div class="stage-date">10/2/2026 - 11/3/2026</div>
+                    </div>
+                    <div class="stage-content">
+                        <p>مرحلة التقديم الأولي والتخطيط للمشروع. يجب على الفرق تقديم وثائق المشروع الأولية التي توضح فكرتهم وتصميمهم المقترح.</p>
+                        
+                        <div class="stage-requirements">
+                            <h5>المطلوب تسليمه:</h5>
+                            <ul>
+                                <li>صفحتين PDF بحجم A4</li>
+                                <li>يجب أن يحتوي التقرير على المحتوى التالي:</li>
+                                <li>ملخص الفكرة ونظرة عامة واضحة</li>
+                                <li>صور الشكل المتوقع للروبوت</li>
+                                <li>نماذج مشابهة إن وجدت</li>
+                                <li>شرح البناء والمكونات</li>
+                                <li>المفهوم البرمجي الرئيسي</li>
+                                <li>توضيح عناصر الابتكار</li>
+                                <li><strong>باللغة الإنجليزية فقط</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- المرحلة الثانية -->
+            <div class="stage-item">
+                <div class="stage-marker"></div>
+                <div class="stage-card">
+                    <div class="stage-header">
+                        <h3 class="stage-title">المرحلة الثانية</h3>
+                        <div class="stage-date">10/4/2026</div>
+                    </div>
+                    <div class="stage-content">
+                        <p>مرحلة العرض العملي للروبوت، حيث يجب على الفرق تقديم فيديو يوضح قدرات الروبوت وأداءه في بيئة واقعية.</p>
+                        
+                        <div class="stage-requirements">
+                            <h5>المطلوب تسليمه:</h5>
+                            <ul>
+                                <li>فيديو لعرض الروبوت أثناء العمل</li>
+                                <li>يمكن تصويره في بيئة واقعية</li>
+                                <li>يجب عدم تكرار كامل محتوى التقرير</li>
+                                <li>مدة الفيديو: 3–5 دقائق</li>
+                                <li>الصيغ المقبولة: AVI, MPEG, WMV, MP4</li>
+                                <li>اللغة: عربي أو إنجليزي (بدون نقاط إضافية)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- المرحلة النهائية -->
+            <div class="stage-item">
+                <div class="stage-marker"></div>
+                <div class="stage-card">
+                    <div class="stage-header">
+                        <h3 class="stage-title">المرحلة النهائية</h3>
+                        <div class="stage-date">10/5/2026</div>
+                    </div>
+                    <div class="stage-content">
+                        <p>المرحلة النهائية للمسابقة، حيث يتم تحكيم الروبوتات مباشرة أمام لجنة التحكيم في مقر الجامعة.</p>
+                        
+                        <div class="stage-requirements">
+                            <h5>تفاصيل المرحلة النهائية:</h5>
+                            <ul>
+                                <li>تحكيم الروبوت مباشرة أمام لجان التحكيم</li>
+                                <li>المكان: جامعة عمان العربية</li>
+                                <li>عرض عملي مباشر لأداء الروبوت</li>
+                                <li>مناقشة مع الفريق حول المشروع</li>
+                                <li>تقييم الابتكار والأداء الفني</li>
+                                <li>إعلان الفائزين وتوزيع الجوائز</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

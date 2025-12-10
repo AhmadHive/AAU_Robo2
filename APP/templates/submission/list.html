@@ -1,0 +1,313 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4" dir="rtl">
+    <h2 class="text-center mb-4">لوحة التحكم - جميع التسليمات</h2>
+    
+    <!-- إحصائيات عامة -->
+    <div class="row mb-4">
+        <div class="col-md-2 col-6">
+            <div class="card bg-primary text-white">
+                <div class="card-body text-center p-2">
+                    <h6 class="mb-1">إجمالي التسليمات</h6>
+                    <h4 class="mb-0">{{ total_submissions|default:"0" }}</h4>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2 col-6">
+            <div class="card bg-warning text-white">
+                <div class="card-body text-center p-2">
+                    <h6 class="mb-1">قيد المراجعة</h6>
+                    <h4 class="mb-0">{{ pending_count|default:"0" }}</h4>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2 col-6">
+            <div class="card bg-success text-white">
+                <div class="card-body text-center p-2">
+                    <h6 class="mb-1">مقبولة</h6>
+                    <h4 class="mb-0">{{ accepted_count|default:"0" }}</h4>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2 col-6">
+            <div class="card bg-danger text-white">
+                <div class="card-body text-center p-2">
+                    <h6 class="mb-1">مرفوضة</h6>
+                    <h4 class="mb-0">{{ rejected_count|default:"0" }}</h4>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2 col-6">
+            <div class="card bg-info text-white">
+                <div class="card-body text-center p-2">
+                    <h6 class="mb-1">تحتاج مراجعة</h6>
+                    <h4 class="mb-0">{{ needs_revision_count|default:"0" }}</h4>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2 col-6">
+            <div class="card bg-secondary text-white">
+                <div class="card-body text-center p-2">
+                    <h6 class="mb-1">قيد التقييم</h6>
+                    <h4 class="mb-0">{{ under_review_count|default:"0" }}</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- فلترة حسب المسار والمرحلة -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <form method="get" class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label">فلترة حسب المسار</label>
+                    <select name="track" class="form-select" onchange="this.form.submit()">
+                        <option value="">جميع المسارات</option>
+                        <option value="full_robot" {% if selected_track == 'full_robot' %}selected{% endif %}>مسار الروبوت الكامل</option>
+                        <option value="inovet" {% if selected_track == 'inovet' %}selected{% endif %}>مسار الفكرة الابداعية</option>
+                        <option value="pepar" {% if selected_track == 'pepar' %}selected{% endif %}>الورقة البحثية</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">فلترة حسب المرحلة</label>
+                    <select name="stage" class="form-select" onchange="this.form.submit()">
+                        <option value="">جميع المراحل</option>
+                        <option value="stage1" {% if selected_stage == 'stage1' %}selected{% endif %}>المرحلة الأولى</option>
+                        <option value="stage2" {% if selected_stage == 'stage2' %}selected{% endif %}>المرحلة الثانية</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">فلترة حسب الحالة</label>
+                    <select name="status" class="form-select" onchange="this.form.submit()">
+                        <option value="">جميع الحالات</option>
+                        <option value="pending" {% if selected_status == 'pending' %}selected{% endif %}>قيد المراجعة</option>
+                        <option value="accepted" {% if selected_status == 'accepted' %}selected{% endif %}>مقبولة</option>
+                        <option value="rejected" {% if selected_status == 'rejected' %}selected{% endif %}>مرفوضة</option>
+                        <option value="needs_revision" {% if selected_status == 'needs_revision' %}selected{% endif %}>تحتاج مراجعة</option>
+                        <option value="under_review" {% if selected_status == 'under_review' %}selected{% endif %}>قيد التقييم</option>
+                    </select>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- عرض التسليمات بشكل مباشر إذا لم تكن مقسمة حسب المسار -->
+    {% if not submissions_by_track and submissions %}
+    <div class="card">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">جميع التسليمات</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>اسم المستخدم</th>
+                            <th>المسار</th>
+                            <th>المرحلة</th>
+                            <th>العنوان</th>
+                            <th>تاريخ التسليم</th>
+                            <th>الحالة</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for submission in submissions %}
+                        <tr>
+                            <td>
+                                <strong>{{ submission.team.username }}</strong><br>
+                                <small class="text-muted">{{ submission.team.get_full_name|default:"-" }}</small>
+                            </td>
+                            <td>
+                                <span class="badge bg-{% if submission.track == 'full_robot' %}primary{% elif submission.track == 'inovet' %}success{% else %}warning{% endif %}">
+                                    {{ submission.get_track_display|default:"-" }}
+                                </span>
+                            </td>
+                            <td>{{ submission.get_stage_display }}</td>
+                            <td>{{ submission.title|truncatechars:50 }}</td>
+                            <td>{{ submission.submission_date|date:"Y/m/d H:i" }}</td>
+                            <td>
+                                <span class="badge bg-{% if submission.status == 'accepted' %}success{% elif submission.status == 'rejected' %}danger{% elif submission.status == 'pending' %}warning{% elif submission.status == 'needs_revision' %}info{% elif submission.status == 'under_review' %}primary{% else %}secondary{% endif %}">
+                                    {{ submission.get_status_display }}
+                                </span>
+                            </td>
+                            <td>
+                                <a href="{% url 'submission_detail' submission.pk %}" class="btn btn-sm btn-info">
+                                    عرض
+                                </a>
+                                {% if submission.can_edit %}
+                                <a href="{% url 'edit_submission' submission.pk %}" class="btn btn-sm btn-warning">
+                                    تعديل
+                                </a>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+    
+    <!-- إذا كان لديك submissions_by_track من الـ view -->
+    {% if submissions_by_track %}
+        {% for track_data in submissions_by_track %}
+        <div class="card mb-4">
+            <div class="card-header d-flex justify-content-between align-items-center bg-light">
+                <h5 class="mb-0">
+                    {% if track_data.track == 'full_robot' %}
+                    <i class="fas fa-robot me-2"></i>
+                    {% elif track_data.track == 'inovet' %}
+                    <i class="fas fa-lightbulb me-2"></i>
+                    {% else %}
+                    <i class="fas fa-file-alt me-2"></i>
+                    {% endif %}
+                    {{ track_data.track_display }}
+                    <span class="badge bg-primary ms-2">{{ track_data.submissions|length }}</span>
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if track_data.submissions %}
+                <div class="table-responsive">
+                    <table class="table table-hover table-sm">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>الفريق</th>
+                                <th>المرحلة</th>
+                                <th>عنوان المشروع</th>
+                                <th>تاريخ التسليم</th>
+                                <th>الحالة</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for submission in track_data.submissions %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="avatar-sm bg-{% if submission.track == 'full_robot' %}primary{% elif submission.track == 'inovet' %}success{% else %}warning{% endif %} text-white rounded-circle d-flex align-items-center justify-content-center me-2"
+                                             style="width: 2rem; height: 2rem;">
+                                            {{ submission.team.username|slice:":1"|upper }}
+                                        </div>
+                                        <div>
+                                            <strong class="d-block">{{ submission.team.username }}</strong>
+                                            <small class="text-muted">{{ submission.team.get_full_name|default:"-" }}</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="badge bg-secondary">{{ submission.get_stage_display }}</span>
+                                </td>
+                                <td>
+                                    <strong>{{ submission.title }}</strong><br>
+                                    <small class="text-muted">{{ submission.description|truncatechars:50 }}</small>
+                                </td>
+                                <td>
+                                    <small>{{ submission.submission_date|date:"Y/m/d" }}</small><br>
+                                    <small class="text-muted">{{ submission.submission_date|time:"H:i" }}</small>
+                                </td>
+                                <td>
+                                    <span class="badge bg-{% if submission.status == 'accepted' %}success{% elif submission.status == 'rejected' %}danger{% elif submission.status == 'pending' %}warning{% elif submission.status == 'needs_revision' %}info{% elif submission.status == 'under_review' %}primary{% else %}secondary{% endif %}">
+                                        {{ submission.get_status_display }}
+                                    </span>
+                                    {% if submission.score %}
+                                    <br><small class="text-muted">الدرجة: {{ submission.score }}</small>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <div class="btn-group btn-group-sm">
+                                        <a href="{% url 'submission_detail' submission.pk %}" 
+                                           class="btn btn-outline-info" title="عرض">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+                                        {% if submission.can_edit %}
+                                        <a href="{% url 'edit_submission' submission.pk %}" 
+                                           class="btn btn-outline-warning" title="تعديل">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        {% endif %}
+                                        <a href="{{ submission.drive_url }}" 
+                                           target="_blank" class="btn btn-outline-primary" title="فتح Drive">
+                                            <i class="fas fa-external-link-alt"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-4">
+                    <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
+                    <p class="text-muted">لا توجد تسليمات في هذا المسار</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    {% elif not submissions %}
+    <div class="card mb-4">
+        <div class="card-body text-center py-5">
+            <i class="fas fa-inbox fa-4x text-muted mb-3"></i>
+            <h4 class="text-muted">لا توجد تسليمات متاحة</h4>
+            <p class="text-muted">لم يتم تسليم أي مشاريع حتى الآن</p>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- إضافة Font Awesome للرموز -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<style>
+.avatar-sm {
+    width: 2rem;
+    height: 2rem;
+    font-size: 0.875rem;
+    font-weight: bold;
+}
+
+.badge {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+}
+
+.table th {
+    font-weight: 600;
+    color: #495057;
+    background-color: #f8f9fa;
+    border-bottom: 2px solid #dee2e6;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+.card-header {
+    border-bottom: 1px solid rgba(0,0,0,.125);
+}
+
+.btn-group-sm > .btn {
+    padding: 0.25rem 0.5rem;
+}
+
+@media (max-width: 768px) {
+    .card-header h5 {
+        font-size: 1rem;
+    }
+    
+    .table-responsive {
+        font-size: 0.875rem;
+    }
+    
+    .btn-group-sm > .btn {
+        padding: 0.125rem 0.25rem;
+    }
+}
+</style>
+{% endblock %}

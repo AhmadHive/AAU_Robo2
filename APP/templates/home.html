@@ -1,0 +1,269 @@
+{% extends 'base.html' %}
+{%load static%}
+{% block content %}
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <h1 class="hero-title" data-en="Robotics & AI Competition 2026">
+                مسابقة الروبوت والذكاء الاصطناعي 2026
+            </h1>
+            <p class="hero-subtitle" data-en="Amman Arab University welcomes you to an exceptional innovation journey">
+                يسر جامعة عمان العربية وشركائها استضافتها لمسابقة الروبوت والذكاء الاصطناعي 2026
+            </p>
+            <div class="hero-buttons">
+                <a href="{% url 'signup' %}" class="btn btn-primary" data-en="Register Now">سجل الآن</a>
+                <a href="#about" class="btn btn-secondary" data-en="Learn More">تعرف أكثر</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3D Model Section -->
+    <section class="model-section">
+        <div class="container">
+            <div class="model-wrapper">
+                <spline-viewer 
+                    url="https://prod.spline.design/ib6VQ9XGw2opfQzj/scene.splinecode"
+                    loading="eager"
+                    class="spline-model">
+                </spline-viewer>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-en="About the Competition">عن المسابقة</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="about-content">
+                <p class="about-text" data-en="Amman Arab University and its partners are proud to host the Robotics and Artificial Intelligence Competition 2026. This competition provides a unique opportunity for creativity and excellence for our students from all sister Arab countries to innovate solutions that address societal and industrial problems.">
+                    يسر جامعة عمان العربية وشركائها استضافتها لمسابقة الروبوت والذكاء الاصطناعي 2026 لتمنح فرصة للابداع والتميز لطابنا من كل الدول العربية الشقيقة لابتكار حلول تحل مشاكل المجتمع والصناعة.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section" id="date">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-en="Competition Date">موعد المسابقة </h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="about-content">
+                <p class="about-text" data-en="The registration for the competition begins on December 31, 2026 for all tracks and all Arab countries.">
+                    يبداء التسجيل في تاريخ في المسابقة بتاريخ 2026/12/31 لجميع المسارات والدول العربية 
+                </p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Target Audience Section -->
+    <section class="target-section" id="target">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-en="Target Audience">الفئات المستهدفة</h2>
+                <div class="section-line"></div>
+                <p class="section-subtitle" data-en="Students from Jordanian and Arab universities and colleges">
+                    طلاب الجامعات والكليات الأردنية والعربية
+                </p>
+            </div>
+            <div class="target-content">
+                <div class="target-card">
+                    <div class="target-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="target-title" data-en="University Students">طلاب الجامعات</h3>
+                    <p class="target-text" data-en="Undergraduate and graduate students from universities">
+                        طلاب البكالوريوس والدراسات العليا من الجامعات
+                    </p>
+                </div>
+                <div class="target-card">
+                    <div class="target-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="target-title" data-en="College Students">طلاب الكليات</h3>
+                    <p class="target-text" data-en="Students from technical and community colleges">
+                        طلاب الكليات التقنية والمجتمعية
+                    </p>
+                </div>
+                <div class="target-card">
+                    <div class="target-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3 class="target-title" data-en="Young Innovators">المبتكرون الشباب</h3>
+                    <p class="target-text" data-en="Young talents in robotics and AI fields">
+                        المواهب الشابة في مجالات الروبوتات والذكاء الاصطناعي
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="themes-section" id="themes">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-en="Competition Themes">المحاور الرئيسية</h2>
+                <div class="section-line"></div>
+                <p class="section-subtitle" data-en="Main themes for the competition">
+                    المحاور الرئيسية للمسابقة
+                </p>
+            </div>
+            <div class="themes-grid">
+                <div class="theme-card">
+                    <div class="theme-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3 class="theme-title" data-en="Medical Robotics">الروبوتات الطبية</h3>
+                    <p class="theme-text" data-en="Robotics in healthcare and medical assistance">
+                        الروبوتات الطبية والمساعدة في الرعاية الصحية
+                    </p>
+                </div>
+                <div class="theme-card">
+                    <div class="theme-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3 class="theme-title" data-en="Environmental Robotics">الروبوتات البيئية</h3>
+                    <p class="theme-text" data-en="Robotics for environment and sustainability">
+                        الروبوتات البيئية والاستدامة
+                    </p>
+                </div>
+                <div class="theme-card">
+                    <div class="theme-icon">
+                        <i class="fas fa-industry"></i>
+                    </div>
+                    <h3 class="theme-title" data-en="Industrial Robotics">الروبوتات الصناعية</h3>
+                    <p class="theme-text" data-en="Industrial robotics and automation">
+                        الروبوتات الصناعية والاتمتة
+                    </p>
+                </div>
+                <div class="theme-card">
+                    <div class="theme-icon">
+                        <i class="fas fa-life-ring"></i>
+                    </div>
+                    <h3 class="theme-title" data-en="Emergency Robotics">روبوتات الطوارئ</h3>
+                    <p class="theme-text" data-en="Emergency and rescue robotics">
+                        روبوتات الطوارئ والإنقاذ
+                    </p>
+                </div>
+                <div class="theme-card">
+                    <div class="theme-icon">
+                        <i class="fas fa-plus-circle"></i>
+                    </div>
+                    <h3 class="theme-title" data-en="Other Topics">موضوعات أخرى</h3>
+                    <p class="theme-text" data-en="Other innovative robotics topics">
+                        موضوعات أخرى مبتكرة في الروبوتات
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tracks Section -->
+    <section class="tracks-section" id="tracks">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title" data-en="Competition Tracks">مسارات المسابقة</h2>
+            <div class="section-line"></div>
+            <p class="section-subtitle" data-en="The competition includes three main tracks">
+                تضم المسابقة ثلاث مسارات رئيسية
+            </p>
+        </div>
+        <div class="tracks-container">
+            <div class="track-card">
+                <div class="track-image">
+                    <img src="{% static 'images/track1.png' %}" alt="مسار الروبوت الكامل" class="track-img">
+                    <div class="track-overlay"></div>
+                </div>
+                <h3 class="track-title" data-en="Full Robot Track">مسار الروبوت الكامل</h3>
+                <p class="track-description" data-en="Design and build a complete robot system">
+                    تصميم وبناء نظام روبوت كامل
+                </p>
+                <a href="{% url 'full-robot' %}" class="btn-track" data-en="Read More">اقرأ المزيد</a>
+
+            </div>
+            <div class="track-card">
+                <div class="track-image">
+                    <img src="{% static 'images/track2.png' %}" alt="مسار الفكرة الإبداعية" class="track-img">
+                    <div class="track-overlay"></div>
+                </div>
+                <h3 class="track-title" data-en="Creative Idea Track">مسار الفكرة الإبداعية</h3>
+                <p class="track-description" data-en="Present innovative ideas and concepts">
+                    تقديم أفكار ومفاهيم مبتكرة
+                </p>
+                <a href="/tracks/creative-idea" class="btn-track" data-en="Read More">اقرأ المزيد</a>
+            </div>
+            <div class="track-card">
+                <div class="track-image">
+                    <img src="{% static 'images/track3.png' %}" alt="مسار البحث العلمي" class="track-img">
+                    <div class="track-overlay"></div>
+                </div>
+                <h3 class="track-title" data-en="Research Track">مسار البحث العلمي</h3>
+                <p class="track-description" data-en="Scientific research and academic studies">
+                    أبحاث علمية ودراسات أكاديمية
+                </p>
+                <a href="/tracks/research" class="btn-track" data-en="Read More">اقرأ المزيد</a>
+            </div>
+        </div>
+    </div>
+</section>
+   <!-- Partners Section -->
+<section class="partners-section" id="partners">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title" data-en="Our Partners">شركاؤنا</h2>
+            <div class="section-line"></div>
+            <p class="section-subtitle" data-en="Strategic partners supporting the competition">
+                شركاؤنا الاستراتيجيون الداعمون للمسابقة
+            </p>
+        </div>
+        <div class="partners-container">
+            <!-- مركز STEAM -->
+            <div class="partner-card">
+                <div class="partner-logo">
+                    <img src="{% static 'images/partner1.jpg' %}" 
+                         alt="مركز STEAM" 
+                         class="partner-logo-img">
+                </div>
+                <h3 class="partner-name" data-en="STEAM Center">مركز STEAM</h3>
+            </div>
+            
+            <!-- IEEE Jordan Section -->
+            <div class="partner-card">
+                <div class="partner-logo">
+                    <img src="{% static 'images/partner2.png' %}" 
+                         alt="IEEE Jordan Section" 
+                         class="partner-logo-img">
+                </div>
+                <h3 class="partner-name" data-en="IEEE Jordan Section">IEEE Jordan Section</h3>
+            </div>
+            
+            
+            <div class="partner-card">
+                <div class="partner-logo">
+                    <img src="{% static 'images/partner2.webp' %}" 
+                         alt="الجمعية العربية للروبوتات والذكاء الاصطناعي" 
+                         class="partner-logo-img">
+                </div>
+                <h3 class="partner-name" data-en="Arab Robotics & AI Society">الجمعية العربية للروبوتات والذكاء الاصطناعي</h3>
+            </div>
+            
+            
+            <div class="partner-card">
+                <div class="partner-logo">
+                    <img src="{% static 'images/partner4.jpg' %}" 
+                         alt="IEEE RAS" 
+                         class="partner-logo-img">
+                </div>
+                <h3 class="partner-name" data-en="IEEE RAS">IEEE RAS</h3>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    
+{% endblock %}

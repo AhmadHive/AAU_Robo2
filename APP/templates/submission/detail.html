@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4" dir="rtl">
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">تفاصيل التسليم</h4>
+        </div>
+        <div class="card-body">
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <h5>معلومات الفريق</h5>
+                    <p><strong>اسم المستخدم:</strong> {{ submission.team.username }}</p>
+                    <p><strong>الاسم:</strong> {{ submission.team.get_full_name|default:submission.team.username }}</p>
+                    <p><strong>البريد الإلكتروني:</strong> {{ submission.team.email }}</p>
+                </div>
+                <div class="col-md-6">
+                    <h5>معلومات التسليم</h5>
+                    <p><strong>المرحلة:</strong> {{ submission.get_stage_display }}</p>
+                    <p><strong>تاريخ التسليم:</strong> {{ submission.submission_date|date:"Y/m/d H:i" }}</p>
+                    <p><strong>آخر تحديث:</strong> {{ submission.updated_at|date:"Y/m/d H:i" }}</p>
+                    <p><strong>الحالة:</strong>
+                        <span class="badge bg-{% if submission.status == 'accepted' %}success
+                        {% elif submission.status == 'rejected' %}danger
+                        {% elif submission.status == 'pending' %}warning
+                        {% elif submission.status == 'needs_revision' %}info
+                        {% else %}secondary{% endif %}">
+                            {{ submission.get_status_display }}
+                        </span>
+                    </p>
+                </div>
+            </div>
+            
+            <hr>
+            
+            <div class="mb-4">
+                <h5>عنوان المشروع</h5>
+                <p class="fs-5">{{ submission.title }}</p>
+            </div>
+            
+            <div class="mb-4">
+                <h5>وصف المشروع</h5>
+                <p class="text-muted">{{ submission.description|linebreaks }}</p>
+            </div>
+            
+            <div class="mb-4">
+                <h5>روابط المشروع</h5>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header bg-info text-white">
+                                <h6 class="mb-0">رابط Drive الرئيسي</h6>
+                            </div>
+                            <div class="card-body">
+                                <a href="{{ submission.drive_url }}" target="_blank" class="btn btn-outline-primary">
+                                    <i class="fas fa-external-link-alt"></i> فتح الرابط
+                                </a>
+                                <p class="text-muted mt-2">
+                                    {{ submission.drive_url|truncatechars:100 }}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    {% if submission.drive_url2 %}
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header bg-secondary text-white">
+                                <h6 class="mb-0">رابط Drive إضافي</h6>
+                            </div>
+                            <div class="card-body">
+                                <a href="{{ submission.drive_url2 }}" target="_blank" class="btn btn-outline-secondary">
+                                    <i class="fas fa-external-link-alt"></i> فتح الرابط
+                                </a>
+                                <p class="text-muted mt-2">
+                                    {{ submission.drive_url2|truncatechars:100 }}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            {% if submission.score %}
+            <div class="mb-4">
+                <h5>التقييم</h5>
+                <p><strong>الدرجة:</strong> {{ submission.score }}/100</p>
+            </div>
+            {% endif %}
+            
+            {% if submission.feedback %}
+            <div class="mb-4">
+                <h5>ملاحظات المحكم</h5>
+                <div class="alert alert-info">
+                    {{ submission.feedback|linebreaks }}
+                </div>
+            </div>
+            {% endif %}
+            
+            <div class="mt-4">
+                {% if submission.team == user and submission.can_edit %}
+                <a href="{% url 'edit_submission' submission.pk %}" class="btn btn-warning">
+                    <i class="fas fa-edit"></i> تعديل
+                </a>
+                {% endif %}
+                
+                {% if user.is_superuser %}
+                <a href="{% url 'submission_list' %}" class="btn btn-secondary">
+                    <i class="fas fa-list"></i> العودة للقائمة
+                </a>
+                {% else %}
+                <a href="{% url 'my_submissions' %}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-right"></i> العودة لتسليماتي
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

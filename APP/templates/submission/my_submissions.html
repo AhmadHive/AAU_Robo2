@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4" dir="rtl">
+    <h2 class="text-center mb-4">تسليماتي</h2>
+    
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">جميع تسليماتي</h5>
+        </div>
+        <div class="card-body">
+            {% if submissions %}
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>المرحلة</th>
+                            <th>العنوان</th>
+                            <th>تاريخ التسليم</th>
+                            <th>الحالة</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for submission in submissions %}
+                        <tr>
+                            <td>{{ submission.get_stage_display }}</td>
+                            <td>{{ submission.title }}</td>
+                            <td>{{ submission.submission_date|date:"Y/m/d H:i" }}</td>
+                            <td>
+                                <span class="badge bg-{% if submission.status == 'accepted' %}success
+                                {% elif submission.status == 'rejected' %}danger
+                                {% elif submission.status == 'pending' %}warning
+                                {% elif submission.status == 'needs_revision' %}info
+                                {% else %}secondary{% endif %}">
+                                    {{ submission.get_status_display }}
+                                </span>
+                            </td>
+                            <td>
+                                <a href="{% url 'submission_detail' submission.pk %}" class="btn btn-sm btn-info">
+                                    عرض
+                                </a>
+                                {% if submission.can_edit %}
+                                <a href="{% url 'edit_submission' submission.pk %}" class="btn btn-sm btn-warning">
+                                    تعديل
+                                </a>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="alert alert-info text-center">
+                لم تقم بأي تسليم حتى الآن.
+                <a href="{% url 'submit_project' %}" class="btn btn-primary mt-2">تسليم مشروع جديد</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    
+    <div class="mt-4">
+        <a href="{% url 'submit_project' %}" class="btn btn-success">
+            <i class="fas fa-plus"></i> تسليم جديد
+        </a>
+    </div>
+</div>
+{% endblock %}

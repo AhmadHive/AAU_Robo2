@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل فريق جديد - مسابقة الروبوت والذكاء الاصطناعي 2026</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #002F9B;
+            --secondary-color: #FFB500;
+            --dark-color: #000000;
+            --light-color: #FFFFFF;
+            --background-color: #FFFFFF;
+            --border-color: #E0E0E0;
+            --text-color: #333333;
+            --text-light: #666666;
+            
+            --font-arabic: 'Tajawal', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-arabic);
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        /* Header */
+        .header {
+            background-color: var(--primary-color);
+            width: 100%;
+            padding: 1rem 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-bottom: 0.5rem solid var(--secondary-color);
+        }
+
+        .logo-container {
+            display: flex;
+            justify-content: left;
+            align-items: left;
+            padding: 1rem;
+        }
+
+        .circle-logo {
+            width: 15rem;
+            height: 10rem;
+            border-radius: 50%;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.5rem;
+            box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.15);
+        }
+
+        .logo-img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+        }
+
+        /* Main Content */
+        .main-content {
+            width: 100%;
+            padding: 2rem 1rem;
+        }
+
+        /* Form Container */
+        .form-container {
+            width: 100%;
+            max-width: 50rem;
+            margin: 0 auto;
+            background: var(--background-color);
+            border: 0.0625rem solid var(--border-color);
+            border-radius: 0.5rem;
+            padding: 2rem;
+            box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.1);
+        }
+
+        /* Form Titles */
+        h1 {
+            font-size: 1.75rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 1.25rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-weight: 600;
+            padding-bottom: 0.5rem;
+            border-bottom: 0.125rem solid var(--secondary-color);
+        }
+
+        /* Form Layout */
+        .form-section {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 0.0625rem solid var(--border-color);
+        }
+
+        .form-section:last-of-type {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            flex: 1 1 calc(50% - 1rem);
+            min-width: 0;
+            margin-bottom: 1rem;
+        }
+
+        /* Special handling for team_count field */
+        .form-group.team-count {
+            flex: 0 0 auto;
+            width: 8rem; /* Fixed width for team count */
+        }
+
+        /* Labels */
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--primary-color);
+            font-size: 0.875rem;
+        }
+
+        label.required::after {
+            content: " *";
+            color: #dc3545;
+        }
+
+        .optional {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            font-weight: normal;
+        }
+
+        /* Inputs */
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="password"],
+        select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 0.0625rem solid var(--border-color);
+            border-radius: 0.25rem;
+            font-family: var(--font-arabic);
+            font-size: 0.875rem;
+            transition: border-color 0.2s ease;
+            background: var(--background-color);
+            color: var(--text-color);
+        }
+
+        /* Smaller width for team_count */
+        #id_team_count {
+            width: 6rem;
+            text-align: center;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.125rem rgba(0, 47, 155, 0.1);
+        }
+
+        /* Buttons */
+        .form-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        button {
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 0.25rem;
+            font-family: var(--font-arabic);
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary-color);
+            color: var(--dark-color);
+        }
+
+        .btn-primary:hover {
+            background-color: #e6a300;
+        }
+
+        .btn-reset {
+            background-color: #6c757d;
+            color: var(--light-color);
+        }
+
+        .btn-reset:hover {
+            background-color: #5a6268;
+        }
+
+        /* Login Link */
+        .login-link {
+            text-align: center;
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 0.0625rem solid var(--border-color);
+        }
+
+        .login-link a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .login-link a:hover {
+            color: var(--secondary-color);
+            text-decoration: underline;
+        }
+
+        /* Error Messages */
+        .error {
+            display: block;
+            color: #dc3545;
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .form-group {
+                flex: 1 1 100%;
+            }
+            
+            .form-group.team-count {
+                width: 6rem;
+            }
+            
+            #id_team_count {
+                width: 5rem;
+            }
+            
+            .circle-logo {
+                width: 5rem;
+                height: 5rem;
+            }
+            
+            .form-container {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .circle-logo {
+                width: 4rem;
+                height: 4rem;
+            }
+            
+            .form-container {
+                padding: 1rem;
+                border: none;
+                box-shadow: none;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+   
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="form-container">
+            <h1>تسجيل فريق جديد</h1>
+            
+            <form method="POST" id="registrationForm">
+                {% csrf_token %}
+                
+                <!-- Account Information -->
+                <div class="form-section">
+                    <h2>معلومات الحساب</h2>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="id_username" class="required">اسم الفريق</label>
+                            {{ form.username }}
+                            {% if form.username.errors %}
+                                <span class="error">{{ form.username.errors }}</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="id_password1" class="required">كلمة المرور</label>
+                            {{ form.password1 }}
+                            {% if form.password1.errors %}
+                                <span class="error">{{ form.password1.errors }}</span>
+                            {% endif %}
+                        </div>
+                        <div class="form-group">
+                            <label for="id_password2" class="required">تأكيد كلمة المرور</label>
+                            {{ form.password2 }}
+                            {% if form.password2.errors %}
+                                <span class="error">{{ form.password2.errors }}</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Information -->
+                <div class="form-section">
+                    <h2>معلومات الفريق</h2>
+                     <div class="form-row">
+                        <div class="form-group">
+                            <label for="id_country" class="required">المسار</label>
+                            {{ form.Track_chose }}
+                        </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="id_country" class="required">الدولة</label>
+                            {{ form.country }}
+                        </div>
+                        <div class="form-group">
+                            <label for="id_university" class="required">اسم الجامعة</label>
+                            {{ form.university }}
+                        </div>
+                        <div class="form-group team-count">
+                            <label for="id_team_count" class="required">عدد الفريق</label>
+                            {{ form.team_count }}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Supervisor Information -->
+                <div class="form-section">
+                    <h2>معلومات المشرف</h2>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="id_supervisor_name" class="required">اسم المشرف</label>
+                            {{ form.supervisor_name }}
+                        </div>
+                        <div class="form-group">
+                            <label for="id_supervisor_email" class="required">بريد المشرف</label>
+                            {{ form.supervisor_email }}
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="id_supervisor_phone" class="required">رقم هاتف المشرف</label>
+                            {{ form.supervisor_phone }}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Leader Information -->
+                <div class="form-section">
+                    <h2>معلومات قائد الفريق</h2>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="id_leader_name" class="required">اسم قائد الفريق</label>
+                            {{ form.leader_name }}
+                        </div>
+                        <div class="form-group">
+                            <label for="id_leader_email" class="required">بريد قائد الفريق</label>
+                            {{ form.leader_email }}
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="id_leader_phone" class="required">رقم هاتف قائد الفريق</label>
+                            {{ form.leader_phone }}
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="form-section">
+                    <h2>معلومات العضو الثاني</h2>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="id_member2_name" class="required">اسم العضو الثاني</label>
+                            {{ form.member2_name }}
+                        </div>
+                        <div class="form-group">
+                            <label for="id_member2_email" class="required">بريد العضو الثاني</label>
+                            {{ form.member2_email }}
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="id_member2_phone" class="required">رقم هاتف العضو الثاني</label>
+                            {{ form.member2_phone }}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Member 3 Information (Optional) -->
+                <div class="form-section">
+                    <h2>معلومات العضو الثالث <span class="optional">(اختياري)</span></h2>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="id_member3_name">اسم العضو الثالث</label>
+                            {{ form.member3_name }}
+                        </div>
+                        <div class="form-group">
+                            <label for="id_member3_email">بريد العضو الثالث</label>
+                            {{ form.member3_email }}
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="id_member3_phone">رقم هاتف العضو الثالث</label>
+                            {{ form.member3_phone }}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Member 4 Information (Optional) -->
+                <div class="form-section">
+                    <h2>معلومات العضو الرابع <span class="optional">(اختياري)</span></h2>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="id_member4_name">اسم العضو الرابع</label>
+                            {{ form.member4_name }}
+                        </div>
+                        <div class="form-group">
+                            <label for="id_member4_email">بريد العضو الرابع</label>
+                            {{ form.member4_email }}
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="id_member4_phone">رقم هاتف العضو الرابع</label>
+                            {{ form.member4_phone }}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">تسجيل الفريق</button>
+                    <button type="reset" class="btn-reset">إعادة تعيين</button>
+                </div>
+
+                <!-- Login Link -->
+                <div class="login-link">
+                    <p>لديك حساب بالفعل؟ <a href="{% url 'login' %}">سجل الدخول هنا</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('registrationForm');
+            
+            if (form) {
+                form.addEventListener('submit', function(event) {
+                    let isValid = true;
+                    
+                    // Required fields validation
+                    const requiredFields = form.querySelectorAll('[required]');
+                    requiredFields.forEach(field => {
+                        if (!field.value.trim()) {
+                            isValid = false;
+                            showError(field, 'هذا الحقل مطلوب');
+                        } else {
+                            clearError(field);
+                        }
+                    });
+                    
+                    // Email validation
+                    const emailFields = form.querySelectorAll('input[type="email"]');
+                    emailFields.forEach(field => {
+                        if (field.value.trim() && !isValidEmail(field.value)) {
+                            isValid = false;
+                            showError(field, 'البريد الإلكتروني غير صالح');
+                        }
+                    });
+                    
+                    // Phone validation
+                    const phoneFields = form.querySelectorAll('input[type="tel"]');
+                    phoneFields.forEach(field => {
+                        if (field.value.trim() && !isValidPhone(field.value)) {
+                            isValid = false;
+                            showError(field, 'رقم الهاتف غير صالح');
+                        }
+                    });
+                    
+                    if (!isValid) {
+                        event.preventDefault();
+                    }
+                });
+                
+                // Real-time validation
+                form.querySelectorAll('input').forEach(input => {
+                    input.addEventListener('blur', function() {
+                        validateField(this);
+                    });
+                });
+            }
+            
+            function validateField(field) {
+                if (field.hasAttribute('required') && !field.value.trim()) {
+                    showError(field, 'هذا الحقل مطلوب');
+                    return false;
+                }
+                
+                if (field.type === 'email' && field.value.trim() && !isValidEmail(field.value)) {
+                    showError(field, 'البريد الإلكتروني غير صالح');
+                    return false;
+                }
+                
+                if (field.type === 'tel' && field.value.trim() && !isValidPhone(field.value)) {
+                    showError(field, 'رقم الهاتف غير صالح');
+                    return false;
+                }
+                
+                clearError(field);
+                return true;
+            }
+            
+            function showError(field, message) {
+                clearError(field);
+                const error = document.createElement('span');
+                error.className = 'error';
+                error.textContent = message;
+                field.parentNode.appendChild(error);
+                field.style.borderColor = '#dc3545';
+            }
+            
+            function clearError(field) {
+                const error = field.parentNode.querySelector('.error');
+                if (error) error.remove();
+                field.style.borderColor = '';
+            }
+            
+            function isValidEmail(email) {
+                const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return re.test(email);
+            }
+            
+            function isValidPhone(phone) {
+                const re = /^[\+]?[0-9]{8,15}$/;
+                return re.test(phone);
+            }
+        });
+    </script>
+</body>
+</html>
